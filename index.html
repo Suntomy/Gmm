@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6A35FF">
+<title>GMmoney — Wallet Dashboard</title>
+<meta name="description" content="GMmoney digital wallet — send money, buy airtime & data, pay bills, save for Hajj & Umrah and track every transaction.">
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/img/logo.svg" alt="GMmoney">
+      <span>GMmoney<small>Pilgrim Wallet</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html" class="active">Home</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#savings">Savings</a>
+      <a href="#transactions">Transactions</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="icon-btn" href="admin.html" title="Admin console" aria-label="Admin console" data-icon="shield"></a>
+      <button class="icon-btn" title="Support" aria-label="Support" data-icon="headset" data-toast="Support: support@gmmoney.com · +234 800 000 0000"></button>
+      <button class="icon-btn" title="Notifications" aria-label="Notifications" data-icon="bell"><span class="dot"></span></button>
+      <button class="avatar" id="topAvatar" title="Profile">IM</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- Greeting -->
+  <div class="greet">
+    <div>
+      <h1>Good <span id="dayPart">morning</span>, <span id="firstName">Ibrahim</span> 👋</h1>
+      <p>Welcome back — here is what is happening with your wallet today.</p>
+    </div>
+    <span class="chip"><span class="live"></span> Secure session</span>
+  </div>
+
+  <div class="layout mt-20">
+    <!-- ================= MAIN COLUMN ================= -->
+    <div class="stack">
+
+      <!-- Balance card -->
+      <section class="balance-card" aria-label="Wallet balance">
+        <div class="bc-top">
+          <div>
+            <div class="bc-label">
+              Available Balance
+              <button class="eye" id="toggleBalance" aria-label="Toggle balance visibility" data-icon="eye"></button>
+            </div>
+            <div class="bc-amount"><span class="cur">₦</span><span id="balanceValue">0.00</span></div>
+          </div>
+          <div class="bc-card-chip" data-icon="shield">Pilgrim Protected</div>
+        </div>
+        <div class="bc-sub">
+          <div>Total Credit <strong id="bcCredit">₦0</strong></div>
+          <div>Total Debit <strong id="bcDebit">₦0</strong></div>
+          <div>Wallet ID <strong id="bcWalletId">GMM-1001</strong></div>
+        </div>
+        <div class="bc-actions">
+          <button class="bc-btn solid" data-modal="addmoney" data-icon="plus">Add Money</button>
+          <button class="bc-btn" data-modal="transfer" data-icon="send">Transfer</button>
+          <button class="bc-btn" data-modal="savings" data-icon="kaaba">Pilgrim Savings</button>
+        </div>
+      </section>
+
+      <!-- Quick actions -->
+      <section class="card">
+        <div class="sec-head" style="padding-bottom:2px">
+          <h2>Quick Actions</h2>
+          <span class="link" style="color:var(--muted)">All services</span>
+        </div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </section>
+
+      <!-- Promo -->
+      <section class="promo">
+        <span class="tag">Pilgrim Season 2026</span>
+        <h3>Save for Hajj &amp; Umrah, earn 12% p.a.</h3>
+        <p>Lock funds monthly and get automatic top-ups from your wallet. Withdraw anytime before departure.</p>
+        <button class="btn" data-modal="savings">Start saving</button>
+        <svg class="promo-art" viewBox="0 0 200 160" fill="none" aria-hidden="true">
+          <ellipse cx="100" cy="150" rx="82" ry="12" fill="rgba(255,255,255,.08)"/>
+          <rect x="46" y="52" width="108" height="86" rx="10" fill="#2B2350" stroke="#8E74FF" stroke-width="2"/>
+          <path d="M46 62 100 34l54 28" stroke="#C9B8FF" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="76" y="82" width="48" height="56" rx="24" fill="#0E0B1E" stroke="#C9B8FF" stroke-width="2"/>
+          <path d="M100 96v30M88 108h24" stroke="#C9B8FF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="44" r="4" fill="#F7D774"/>
+          <path d="M30 130c8-16 20-24 34-24" stroke="#6A35FF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M170 130c-8-16-20-24-34-24" stroke="#6A35FF" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </section>
+
+      <!-- Transactions -->
+      <section class="card" id="transactions">
+        <div class="sec-head">
+          <h2>Transactions</h2>
+          <div class="tabs sm" id="txTabs">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="credit">Credit</button>
+            <button data-filter="debit">Debit</button>
+          </div>
+        </div>
+        <div style="padding:14px 22px 0">
+          <div class="input-group">
+            <span class="prefix" data-icon="search" style="display:flex"></span>
+            <input class="input" id="txSearch" placeholder="Search transactions, references…" style="padding-left:42px">
+          </div>
+        </div>
+        <div class="txn-list" id="txList"></div>
+        <div style="padding:0 22px 18px">
+          <button class="btn btn-ghost btn-block" id="loadMore">View all transactions</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= SIDE COLUMN ================= -->
+    <aside class="stack side-col">
+      <section class="card">
+        <div class="profile-mini">
+          <div class="avatar" id="sideAvatar">IM</div>
+          <div>
+            <h4 id="sideName">Ibrahim Musa</h4>
+            <p id="sidePhone">+234 803 412 7781</p>
+          </div>
+          <span class="tier" id="sideTier">Gold</span>
+        </div>
+        <div class="stat-row"><span>Wallet ID</span><strong id="sideId">GMM-1001</strong></div>
+        <div class="stat-row"><span>KYC status</span><strong style="color:var(--green)" id="sideKyc">Verified</strong></div>
+        <div class="stat-row"><span>Member since</span><strong id="sideJoined">Feb 2024</strong></div>
+        <div class="stat-row"><span>Account status</span><strong id="sideStatus">Active</strong></div>
+      </section>
+
+      <section class="reward-card" id="rewards">
+        <span class="tag">Rewards</span>
+        <h4>You are ₦18,500 away from Platinum</h4>
+        <p>Complete 4 more bill payments this month to unlock free transfers and higher limits.</p>
+        <div class="progress"><i style="width:68%"></i></div>
+        <div class="between mt-12">
+          <span style="font-size:11.5px;font-weight:700;color:#8A6A2F">68% complete</span>
+          <span style="font-size:11.5px;font-weight:800;color:#5C3D00">1,250 pts</span>
+        </div>
+      </section>
+
+      <section class="card" id="savings">
+        <div class="sec-head" style="padding-bottom:12px"><h2>Pilgrim Savings</h2><span class="link">12% p.a.</span></div>
+        <div style="padding:0 18px 18px">
+          <div class="between" style="padding:14px;background:linear-gradient(135deg,#F4F0FF,#EDE6FF);border-radius:14px">
+            <div>
+              <div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7A5AE0">Umrah 2026</div>
+              <div style="font-size:20px;font-weight:800;margin-top:2px">₦48,500<span style="font-size:12px;color:var(--muted);font-weight:600"> / ₦500,000</span></div>
+            </div>
+            <div style="width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--purple)" data-icon="kaaba"></div>
+          </div>
+          <div class="progress" style="background:#E7E0FA"><i style="width:10%;background:linear-gradient(90deg,#6A35FF,#9B7BFF)"></i></div>
+          <button class="btn btn-primary btn-block mt-16" data-modal="savings">Add to savings</button>
+        </div>
+      </section>
+
+
+      <section class="card">
+        <div class="sec-head" style="padding-bottom:8px"><h2>Settlement Network</h2></div>
+        <div style="padding:0 18px 16px">
+          <div class="between" style="padding:12px 14px;border:1px dashed var(--line);border-radius:12px">
+            <div class="row">
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--purple-soft);color:var(--purple);display:grid;place-items:center" data-icon="globe"></span>
+              <div>
+                <div style="font-size:12.5px;font-weight:800" id="netCardName">Ghost · Vacuum · Wave</div>
+                <div style="font-size:11px;color:var(--muted)" id="netCardState">Connecting…</div>
+              </div>
+            </div>
+            <span class="badge success" id="netCardBadge">Instant</span>
+          </div>
+          <p class="hint">Credits land in this wallet immediately — no approval, no queue — routed over the fastest of Ghost, Vacuum or Wave.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head" style="padding-bottom:8px"><h2>Help &amp; Support</h2></div>
+        <div style="padding:0 10px 12px">
+          <a class="mini-link" href="admin.html"><span class="mi" data-icon="shield"></span>Admin console<span class="arrow" data-icon="arrowRight"></span></a>
+          <a class="mini-link" href="mailto:support@gmmoney.com"><span class="mi" data-icon="mail"></span>Email support<span class="arrow" data-icon="arrowRight"></span></a>
+          <a class="mini-link" href="tel:+2348000000000"><span class="mi" data-icon="phone"></span>Call 0800 000 0000<span class="arrow" data-icon="arrowRight"></span></a>
+          <button class="mini-link" style="width:100%" id="resetDemo"><span class="mi" data-icon="refresh"></span>Reset demo data<span class="arrow" data-icon="arrowRight"></span></button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom-nav">
+  <ul>
+    <li><a href="index.html" class="active" data-icon="home">Home</a></li>
+    <li><a href="#rewards" data-icon="gift">Rewards</a></li>
+    <li><a href="#savings" data-icon="savings">Savings</a></li>
+    <li><a href="#transactions" data-icon="chart">History</a></li>
+    <li><a href="admin.html" data-icon="user">Admin</a></li>
+  </ul>
+</nav>
+
+<!-- ================= MONEY MODAL ================= -->
+<div class="modal" id="moneyModal" role="dialog" aria-modal="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="mmTitle">Add Money</h3>
+        <p id="mmSub">Fund your GMmoney wallet instantly.</p>
+      </div>
+      <button class="modal-close" data-close aria-label="Close" data-icon="close"></button>
+    </div>
+    <form id="moneyForm">
+      <div class="field">
+        <label for="mmAmount">Amount <span class="req">*</span></label>
+        <div class="input-group">
+          <span class="prefix">₦</span>
+          <input class="input" id="mmAmount" type="number" min="100" step="50" placeholder="0.00" required>
+        </div>
+        <div class="amount-presets" id="mmPresets"></div>
+      </div>
+      <div id="mmExtra"></div>
+      <div class="summary-box" id="mmSummary"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="mmSubmit">Continue</button>
+      <p class="hint" style="text-align:center;margin-top:10px">Secured by GMmoney · Transactions are recorded in your ledger instantly.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= TRANSACTION DETAIL ================= -->
+<div class="modal" id="txModal" role="dialog" aria-modal="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h3>Transaction details</h3><p id="txRef">Reference</p></div>
+      <button class="modal-close" data-close aria-label="Close" data-icon="close"></button>
+    </div>
+    <div id="txDetail"></div>
+    <button class="btn btn-ghost btn-block mt-16" data-close>Done</button>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/network.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

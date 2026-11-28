@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202046">
+<title>GMmoney — Admin Console</title>
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="admin-body">
+
+<!-- ================= LOGIN GATE ================= -->
+<div class="gate" id="gate">
+  <div class="gate-art">
+    <a href="index.html" class="brand" style="position:relative;z-index:1">
+      <img src="assets/img/logo.svg" alt="GMmoney">
+      <span>GMmoney<small>Admin Console</small></span>
+    </a>
+    <div>
+      <h2>Run your pilgrim wallet with total clarity.</h2>
+      <p>Credit and debit customer balances, audit every transaction, and keep a full trail on every naira — all from one control room.</p>
+      <div class="gate-feats">
+        <div class="gate-feat"><span data-icon="wallet"></span>Real-time wallet balances &amp; ledger</div>
+        <div class="gate-feat"><span data-icon="transfer"></span>Instant credit / debit adjustments</div>
+        <div class="gate-feat"><span data-icon="users"></span>Customer records &amp; account controls</div>
+        <div class="gate-feat"><span data-icon="shield"></span>Full audit trail on every naira</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:#8E8EB8;position:relative;z-index:1">© 2026 GMmoney · Pilgrim Wallet Platform</div>
+  </div>
+  <div class="gate-form-wrap">
+    <form class="gate-form" id="loginForm">
+      <h3>Admin sign in</h3>
+      <p class="sub">Use your administrator credentials to continue.</p>
+      <div class="demo-creds">
+        Login details<br>
+        Username: <b>admin</b><br>
+        Password: <b>admin</b>
+      </div>
+      <div class="field">
+        <label for="loginEmail">Username</label>
+        <input class="input" id="loginEmail" type="text" value="admin" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input class="input" id="loginPass" type="password" value="admin" autocomplete="current-password" required>
+      </div>
+      <div class="gate-err" id="loginErr">Wrong username or password. Please try again.</div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in to console</button>
+      <div class="gate-foot">Customer? <a href="index.html">Open your wallet dashboard →</a></div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="admin-shell" id="adminShell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="side-brand">
+      <img src="assets/img/logo.svg" alt="GMmoney">
+      <span><b>GMmoney</b><small>Admin Console</small></span>
+    </a>
+
+    <div class="side-label">Workspace</div>
+    <nav class="side-nav">
+      <a class="side-link active" href="#overview" data-page="overview" data-icon="chart">Overview</a>
+      <a class="side-link" href="#users" data-page="users" data-icon="users">Customers <span class="pill" id="navUsers">8</span></a>
+      <a class="side-link" href="#adjust" data-page="adjust" data-icon="transfer">Credit / Debit</a>
+      <a class="side-link" href="#transactions" data-page="transactions" data-icon="wallet">Transactions <span class="pill" id="navTx">24</span></a>
+    </nav>
+
+    <div class="side-label">Configuration</div>
+    <nav class="side-nav">
+      <a class="side-link" href="#network" data-page="network" data-icon="globe">Settlement Network</a>
+      <a class="side-link" href="#settings" data-page="settings" data-icon="settings">Settings</a>
+    </nav>
+
+    <div class="side-sep"></div>
+
+    <nav class="side-nav">
+      <a class="side-link" href="index.html" data-icon="globe">Customer dashboard</a>
+      <a class="side-link" href="#" id="logoutBtn" data-icon="logout">Sign out</a>
+    </nav>
+
+    <div class="side-card">
+      <b>Network status</b>
+      <span id="sideNetState">Checking…</span>
+      <div class="bar"><i id="sideNetBar" style="width:12%"></i></div>
+      <a href="#network" style="color:#C9B8FF;font-weight:800;font-size:11px">Open network →</a>
+    </div>
+
+    <div class="side-user">
+      <div class="avatar">AD</div>
+      <div><b>Admin</b><span>Super administrator</span></div>
+      <button class="out" id="logoutBtn2" aria-label="Sign out" data-icon="logout"></button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <header class="admin-top">
+      <button class="icon-btn menu-btn" id="menuBtn" style="display:none" aria-label="Menu" data-icon="filter"></button>
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <div class="crumb" id="pageCrumb">Dashboard · Live wallet performance</div>
+      </div>
+      <div class="grow"></div>
+      <div class="top-search">
+        <span data-icon="search"></span>
+        <input id="globalSearch" placeholder="Search customer, reference…">
+      </div>
+      <button class="icon-btn" aria-label="Notifications" data-icon="bell"><span class="dot"></span></button>
+      <button class="btn btn-primary btn-sm" id="newTxnBtn" data-icon="plus">New transaction</button>
+      <div class="avatar" title="Administrator">AD</div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="page" id="page-overview">
+        <div class="page-head">
+          <div>
+            <h2>Wallet overview</h2>
+            <p>Every credit, debit and balance across the GMmoney platform.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="exportOverview" data-icon="download">Export report</button>
+            <a class="btn btn-primary btn-sm" href="#adjust" data-icon="plus">Credit / Debit</a>
+          </div>
+        </div>
+        <div class="stat-grid" id="overviewStats"></div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Money flow</h3><p>Credits vs debits over the last 7 days</p></div>
+              <div class="chart-legend"><span><i class="c"></i>Credit</span><span><i class="d"></i>Debit</span></div>
+            </div>
+            <div class="panel-body" style="padding-top:10px">
+              <div class="chart-wrap"><canvas id="flowChart"></canvas></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Settlement Network</h3><p>Live transaction route</p></div></div>
+            <div class="panel-body" id="netMini"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Recent transactions</h3><p>Latest activity across all customers</p></div>
+              <a href="#transactions" class="btn btn-ghost btn-sm">View ledger</a>
+            </div>
+            <div id="overviewTx"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Top customers</h3><p>By wallet balance</p></div></div>
+            <div class="panel-body" id="topCustomers" style="padding:10px 12px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ USERS ============ -->
+      <section class="page hide" id="page-users">
+        <div class="page-head">
+          <div><h2>Customers</h2><p>Manage wallet holders, balances and account status.</p></div>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="exportUsers" data-icon="download">Export CSV</button>
+            <button class="btn btn-primary btn-sm" id="addUserBtn" data-icon="plus">Add customer</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="filters" style="width:100%">
+              <input class="input" id="userSearch" placeholder="Search name, phone, wallet ID…">
+              <select class="select" id="userStatus">
+                <option value="">All statuses</option><option value="active">Active</option><option value="suspended">Suspended</option>
+              </select>
+              <select class="select" id="userTier">
+                <option value="">All tiers</option><option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option>
+              </select>
+              <span class="spacer"></span>
+              <span class="small muted" id="userCount">8 customers</span>
+            </div>
+          </div>
+          <div class="table-wrap" id="usersTable"></div>
+          <div class="table-foot" id="usersFoot"></div>
+        </div>
+      </section>
+
+      <!-- ============ ADJUST (CREDIT / DEBIT) ============ -->
+      <section class="page hide" id="page-adjust">
+        <div class="page-head">
+          <div><h2>Credit / Debit wallet</h2><p>Post a balance adjustment and it appears instantly in the customer's ledger.</p></div>
+          <div class="page-actions"><a class="btn btn-ghost btn-sm" href="#transactions">View ledger</a></div>
+        </div>
+        <div class="grid-2 even">
+          <div class="panel">
+            <div class="panel-head"><div><h3>New adjustment</h3><p>All fields marked * are required</p></div></div>
+            <div class="panel-body">
+              <form id="adjustForm">
+                <div class="type-toggle" id="typeToggle">
+                  <button type="button" class="credit active" data-type="credit" data-icon="plus">Credit</button>
+                  <button type="button" class="debit" data-type="debit" data-icon="minus">Debit</button>
+                </div>
+                <div class="field">
+                  <label for="adjUser">Customer <span class="req">*</span></label>
+                  <select class="select" id="adjUser" required></select>
+                </div>
+                <div class="field">
+                  <label for="adjAmount">Amount <span class="req">*</span></label>
+                  <div class="input-group"><span class="prefix">₦</span>
+                    <input class="input" id="adjAmount" type="number" min="100" step="50" placeholder="0.00" required>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="adjCategory">Category</label>
+                    <select class="select" id="adjCategory">
+                      <option>Wallet</option><option>Bank Deposit</option><option>Transfer</option><option>Airtime</option>
+                      <option>Data</option><option>Bills</option><option>Savings</option><option>Rewards</option>
+                      <option>Refund</option><option>Fees</option><option>Betting</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="adjStatus">Status</label>
+                    <select class="select" id="adjStatus">
+                      <option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="adjTitle">Transaction title <span class="req">*</span></label>
+                    <input class="input" id="adjTitle" placeholder="e.g. Wallet funding" required>
+                  </div>
+                  <div class="field">
+                    <label for="adjRef">Reference</label>
+                    <input class="input" id="adjRef" placeholder="Auto-generated">
+                  </div>
+                  <div class="field">
+                    <label for="adjDate">Date &amp; time</label>
+                    <input class="input" id="adjDate" type="datetime-local">
+                  </div>
+                  <div class="field full">
+                    <label for="adjNote">Narration</label>
+                    <textarea class="textarea" id="adjNote" placeholder="Internal note shown on the customer's transaction detail"></textarea>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="adjSubmit" data-icon="check">Post credit</button>
+                <p class="hint" style="text-align:center;margin-top:10px">Adjustments are final once posted and are recorded in the audit trail.</p>
+              </form>
+            </div>
+          </div>
+          <div>
+            <div class="panel" style="margin-bottom:16px">
+              <div class="panel-head"><div><h3>Live preview</h3><p>Balance impact before you post</p></div></div>
+              <div class="panel-body">
+                <div class="balance-preview">
+                  <div class="lbl">Customer wallet</div>
+                  <div class="who" id="pvName">Select a customer</div>
+                  <div class="bal" id="pvBalance">₦0.00</div>
+                  <div class="meta" id="pvMeta">—</div>
+                </div>
+                <div class="preview-rows"><span>Adjustment type</span><strong id="pvType">Credit</strong></div>
+                <div class="preview-rows"><span>Amount</span><strong id="pvAmount">₦0.00</strong></div>
+                <div class="preview-rows"><span>Current balance</span><strong id="pvBefore">₦0.00</strong></div>
+                <div class="preview-rows total"><span>New balance</span><strong id="pvAfter">₦0.00</strong></div>
+                <div class="preview-rows" style="padding-top:2px"><span>Ledger entry</span><strong id="pvLedger">—</strong></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><h3>Recent adjustments</h3><p>Posted from the admin console</p></div></div>
+              <div id="recentAdj"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TRANSACTIONS ============ -->
+      <section class="page hide" id="page-transactions">
+        <div class="page-head">
+          <div><h2>Transaction ledger</h2><p>Every credit and debit recorded on the platform.</p></div>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="exportTx" data-icon="download">Export CSV</button>
+            <a class="btn btn-primary btn-sm" href="#adjust" data-icon="plus">New transaction</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="filters" style="width:100%">
+              <input class="input" id="txSearch" placeholder="Search title, reference, customer…">
+              <select class="select" id="txType"><option value="">All types</option><option value="credit">Credit</option><option value="debit">Debit</option></select>
+              <select class="select" id="txStatus"><option value="">All statuses</option><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select>
+              <select class="select" id="txRange"><option value="">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+              <span class="spacer"></span>
+              <span class="small muted" id="txSummary">—</span>
+            </div>
+          </div>
+          <div class="table-wrap" id="txTable"></div>
+          <div class="table-foot" id="txFoot"></div>
+        </div>
+      </section>
+
+      <!-- ============ NETWORK ============ -->
+      <section class="page hide" id="page-network">
+        <div class="page-head">
+          <div><h2>Settlement Network</h2><p>Your own transaction network — every credit and debit is routed through it.</p></div>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="netPing" data-icon="refresh">Health check</button>
+            <button class="btn btn-primary btn-sm" id="netSave" data-icon="check">Save network</button>
+          </div>
+        </div>
+
+        <div class="api-banner">
+          <div class="ico" data-icon="globe"></div>
+          <div>
+            <h4 id="netBannerTitle">GMmoney Settlement Network</h4>
+            <p id="netBannerText">Checking route…</p>
+          </div>
+          <div class="state" id="netState"><span class="d"></span><span id="netStateText">Checking</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>Settlement lanes</h3><p>Credits route automatically to the fastest healthy lane — no approval, no queue</p></div>
+            <div class="seg" id="netModeSeg">
+              <button type="button" data-mode="auto" class="active">Fastest</button>
+              <button type="button" data-mode="ghost">Ghost</button>
+              <button type="button" data-mode="vacuum">Vacuum</button>
+              <button type="button" data-mode="wave">Wave</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="lane-grid" id="netLanes"></div>
+            <div class="instant-strip">
+              <span class="dot"></span>
+              <b>Instant settlement is on.</b>
+              <span>Every credit is applied to the receiving wallet in the same call — nothing waits for approval.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><div><h3>Network settings</h3><p>Owned and operated by GMmoney</p></div></div>
+            <div class="panel-body">
+              <form id="netForm">
+                <div class="field">
+                  <label>Environment</label>
+                  <div class="seg" id="netEnvSeg">
+                    <button type="button" data-env="sandbox">Sandbox</button>
+                    <button type="button" data-env="live" class="active">Live</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="netName">Network name</label>
+                  <input class="input" id="netName" placeholder="GMmoney Settlement Network">
+                </div>
+                <div class="field">
+                  <label for="netBase">Base URL <span class="req">*</span></label>
+                  <input class="input" id="netBase" placeholder="https://api.gmmoney.net/v1">
+                  <div class="hint">Root URL of your network. All endpoint paths are appended to it.</div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="netId">Network ID</label>
+                    <input class="input" id="netId" placeholder="GMM-NET-NG-01">
+                  </div>
+                  <div class="field">
+                    <label for="netAuth">Auth type</label>
+                    <select class="select" id="netAuth">
+                      <option>Bearer Token</option><option>API Key Header</option><option>HMAC Signature</option><option>OAuth 2.0</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="netKey">API key <span class="req">*</span></label>
+                    <input class="input" id="netKey" placeholder="gmm_pk_sandbox_xxxxxxxx">
+                  </div>
+                  <div class="field full">
+                    <label for="netSecret">Secret key</label>
+                    <input class="input" id="netSecret" type="password" placeholder="gmm_sk_sandbox_xxxxxxxx">
+                    <div class="hint">Stored locally in this build. Keep secrets server-side in production.</div>
+                  </div>
+                  <div class="field">
+                    <label for="netTimeout">Timeout (seconds)</label>
+                    <input class="input" id="netTimeout" type="number" min="5" max="120" value="30">
+                  </div>
+                  <div class="field">
+                    <label for="netCurrency">Settlement currency</label>
+                    <select class="select" id="netCurrency"><option>NGN</option><option>USD</option><option>GBP</option><option>SAR</option></select>
+                  </div>
+                  <div class="field full">
+                    <label for="netHook">Webhook URL</label>
+                    <input class="input" id="netHook" placeholder="https://api.gmmoney.net/v1/hooks/gmm">
+                  </div>
+                </div>
+                <div class="between" style="padding:12px 0 4px">
+                  <label class="switch">
+                    <input type="checkbox" id="netEnabled">
+                    <span class="track"></span>
+                    Enable live network
+                  </label>
+                  <span class="small muted">Route all transactions through Settlement Network</span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:16px">
+              <div class="panel-head"><div><h3>Endpoint mapping</h3><p>Paths appended to your base URL</p></div></div>
+              <div class="panel-body">
+                <div class="endpoint-row"><label for="nepBalance">Get balance</label><input class="input" id="nepBalance" placeholder="/wallets/{id}/balance"></div>
+                <div class="endpoint-row"><label for="nepCredit">Credit wallet</label><input class="input" id="nepCredit" placeholder="/wallets/{id}/credit"></div>
+                <div class="endpoint-row"><label for="nepDebit">Debit wallet</label><input class="input" id="nepDebit" placeholder="/wallets/{id}/debit"></div>
+                <div class="endpoint-row"><label for="nepStatus">Transaction status</label><input class="input" id="nepStatus" placeholder="/transactions/{reference}"></div>
+                <div class="endpoint-row"><label for="nepCustomers">Customer lookup</label><input class="input" id="nepCustomers" placeholder="/customers/{id}"></div>
+                <div class="endpoint-row"><label for="nepHook">Webhook</label><input class="input" id="nepHook" placeholder="/hooks/gmm"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div><h3>Request log</h3><p>Live traffic on your network</p></div>
+                <button class="btn btn-ghost btn-sm" id="netClearLog">Clear</button>
+              </div>
+              <div class="table-wrap" id="netLog"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mt-16">
+          <div class="panel-head"><div><h3>Response preview</h3><p>Example credit response</p></div></div>
+          <div class="panel-body">
+            <div class="code-block" id="netPreview"></div>
+            <div class="help-list mt-16">
+              <div class="help-item"><span class="n">1</span><div><b>Point the base URL</b> at your own network host, then paste the key you issued.</div></div>
+              <div class="help-item"><span class="n">2</span><div><b>Pick your lanes</b> — Ghost, Vacuum and Wave are all on by default, with automatic failover.</div></div>
+              <div class="help-item"><span class="n">3</span><div><b>Run a health check</b>, then save. Every credit settles instantly on the fastest lane — no approval step.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="page hide" id="page-settings">
+        <div class="page-head">
+          <div><h2>Settings</h2><p>Business profile, transaction limits and platform preferences.</p></div>
+          <div class="page-actions"><button class="btn btn-primary btn-sm" id="settingsSave" data-icon="check">Save settings</button></div>
+        </div>
+        <div class="grid-2 even">
+          <div class="panel">
+            <div class="panel-head"><div><h3>Business profile</h3><p>Shown to customers on receipts</p></div></div>
+            <div class="panel-body">
+              <form id="settingsForm">
+                <div class="field"><label for="setName">Business name</label><input class="input" id="setName"></div>
+                <div class="field"><label for="setEmail">Support email</label><input class="input" id="setEmail" type="email"></div>
+                <div class="field"><label for="setPhone">Support phone</label><input class="input" id="setPhone"></div>
+                <div class="form-grid">
+                  <div class="field"><label for="setCurrency">Currency</label><select class="select" id="setCurrency"><option>NGN</option><option>USD</option><option>GBP</option></select></div>
+                  <div class="field"><label for="setFee">Transfer fee (%)</label><input class="input" id="setFee" type="number" step="0.1" min="0"></div>
+                  <div class="field"><label for="setMin">Minimum transaction (₦)</label><input class="input" id="setMin" type="number"></div>
+                  <div class="field"><label for="setMax">Maximum transaction (₦)</label><input class="input" id="setMax" type="number"></div>
+                  <div class="field full"><label for="setDaily">Daily limit per customer (₦)</label><input class="input" id="setDaily" type="number"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div>
+            <div class="panel" style="margin-bottom:16px">
+              <div class="panel-head"><div><h3>Platform</h3><p>Operational switches</p></div></div>
+              <div class="panel-body">
+                <div class="between" style="padding:6px 0 14px">
+                  <div><div style="font-size:12.5px;font-weight:700">Instant settlement &middot; no approval</div><div class="small muted">Credits land in the receiving wallet immediately. Approval is never requested.</div></div>
+                  <span class="pill" style="background:#E9FBF0;color:#0F8A4A;font-weight:700">Always on</span>
+                </div>
+                <div class="between" style="padding:14px 0;border-top:1px dashed var(--line)">
+                  <div><div style="font-size:12.5px;font-weight:700">Maintenance mode</div><div class="small muted">Temporarily pause customer transactions</div></div>
+                  <label class="switch"><input type="checkbox" id="setMaint"><span class="track"></span></label>
+                </div>
+                <div class="between" style="padding:14px 0;border-top:1px dashed var(--line)">
+                  <div><div style="font-size:12.5px;font-weight:700">Email receipts</div><div class="small muted">Send a receipt on every adjustment</div></div>
+                  <label class="switch"><input type="checkbox" id="setReceipts" checked><span class="track"></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><h3>Data &amp; audit</h3><p>Demo data controls</p></div></div>
+              <div class="panel-body">
+                <div class="between" style="padding-bottom:14px">
+                  <div><div style="font-size:12.5px;font-weight:700">Reset demo database</div><div class="small muted">Restore seed customers, balances and transactions</div></div>
+                  <button class="btn btn-ghost btn-sm" id="resetAll">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADD CUSTOMER MODAL ================= -->
+<div class="admin-modal" id="userModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h3 id="umTitle">Add customer</h3><p>Create a wallet for a new pilgrim customer.</p></div>
+      <button class="modal-close" data-close data-icon="close"></button>
+    </div>
+    <form id="userForm">
+      <div class="form-grid">
+        <div class="field full"><label for="umName">Full name <span class="req">*</span></label><input class="input" id="umName" required></div>
+        <div class="field"><label for="umPhone">Phone <span class="req">*</span></label><input class="input" id="umPhone" required placeholder="+234 800 000 0000"></div>
+        <div class="field"><label for="umEmail">Email</label><input class="input" id="umEmail" type="email"></div>
+        <div class="field"><label for="umTier">Tier</label><select class="select" id="umTier"><option>Bronze</option><option>Silver</option><option selected>Gold</option><option>Platinum</option></select></div>
+        <div class="field"><label for="umBalance">Opening balance (₦)</label><input class="input" id="umBalance" type="number" value="0" min="0"></div>
+      </div>
+      <button class="btn btn-primary btn-block mt-8" type="submit">Create customer</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div class="admin-modal" id="confirmModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card" style="max-width:400px">
+    <div class="modal-head">
+      <div><h3 id="cmTitle">Are you sure?</h3><p id="cmText">This action cannot be undone.</p></div>
+      <button class="modal-close" data-close data-icon="close"></button>
+    </div>
+    <div class="row" style="gap:10px">
+      <button class="btn btn-ghost grow" data-close>Cancel</button>
+      <button class="btn btn-danger grow" id="cmConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/network.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
